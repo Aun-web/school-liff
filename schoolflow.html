@@ -473,6 +473,46 @@
     .sl-kind.k-biz[aria-checked="true"]{background:linear-gradient(135deg,#0369A1,#075985);color:#fff;}
     .sl-kind.k-gov[aria-checked="true"]{background:linear-gradient(135deg,#0F7A62,#065F46);color:#fff;}
     .sl-kind.k-oth[aria-checked="true"]{background:linear-gradient(135deg,#475569,#1E293B);color:#fff;}
+    /* LSR ขอสลับคาบ (หน้า 2 ของแจ้งลา) — จากต้นแบบ designer /dev/leave-swap */
+    .swp-hint{font-size:14px;color:var(--muted);line-height:1.5;margin:-4px 0 10px;}
+    .swp-day{font-size:13px;font-weight:700;color:var(--ink2);margin:12px 0 6px;}
+    .swp-card{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--white);}
+    .swp-card.picked{border-color:#7DD3FC;background:#F0F9FF;}
+    .swp-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+    .swp-title{font-size:15px;font-weight:700;}
+    .swp-room{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:7px;background:#E8EFEA;font-size:13px;font-weight:700;}
+    .swp-sub{font-size:14px;color:var(--muted);margin-top:2px;}
+    .swp-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;}
+    .swp-seg button{min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;}
+    .swp-seg button[aria-checked=true].keep{background:#14231E;border-color:#14231E;color:#fff;}
+    .swp-seg button[aria-checked=true].swap{background:#0369A1;border-color:#0369A1;color:#fff;}
+    .swp-seg button:disabled{opacity:.45;cursor:not-allowed;}
+    .swp-none{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5;}
+    .swp-opts{margin-top:10px;display:flex;flex-direction:column;gap:6px;}
+    .swp-opts-label{font-size:13px;font-weight:700;color:var(--ink2);}
+    .swp-opt{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--white);}
+    .swp-opt.on{border-color:#0369A1;background:#E0F2FE;}
+    .swp-opt input{width:20px;height:20px;accent-color:#0369A1;flex:none;}
+    .swp-opt b{display:block;font-size:15px;}
+    .swp-opt span{display:block;font-size:13px;color:var(--muted);}
+    .swp-opt em{font-style:normal;font-weight:700;color:var(--ink);}
+    .swp-chosen{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;line-height:1.45;}
+    .swp-chosen .link{margin-left:auto;min-height:44px;padding:0 10px;border:none;background:none;color:#0369A1;font-weight:700;font-size:14px;cursor:pointer;flex:none;}
+    .swp-note{margin-top:8px;}
+    .swp-info{display:flex;gap:8px;align-items:flex-start;padding:12px;border-radius:12px;background:#EEF2EF;font-size:15px;line-height:1.5;}
+    .swp-loading{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:15px;}
+    .swp-skel{height:84px;border-radius:14px;background:#E8EFEA;margin-top:10px;}
+    .swp-err{font-size:14px;font-weight:600;color:var(--danger);margin-top:8px;}
+    .swp-res{text-align:left;border-radius:14px;padding:12px 14px;margin-top:10px;font-size:14px;line-height:1.55;}
+    .swp-res.ok{background:#F0F9FF;border:1.5px solid #7DD3FC;}
+    .swp-res.bad{background:#FFFBEB;border:1.5px solid var(--gold-hi);color:var(--amber-ink);}
+    .swp-res h3{font-size:15px;font-weight:700;margin:0 0 4px;}
+    .swp-res ul{margin:0;padding-left:18px;}
+    .swp-res small{color:var(--muted);}
+    .swp-foot{position:sticky;bottom:0;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:10px 14px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);}
+    .swp-foot-row{display:grid;grid-template-columns:1fr 1.7fr;gap:8px;}
+    .swp-foot-row .submit-btn{font-size:16px;padding:12px 8px;white-space:nowrap;}
+    .swp-back{min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;margin-bottom:12px;}
     .sl-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px;border-radius:14px;background:var(--bg);}
     .sl-seg button{min-height:44px;border-radius:11px;border:none;background:transparent;color:var(--muted);font-size:15px;font-weight:600;cursor:pointer;}
     .sl-seg button[aria-checked="true"]{background:#fff;color:var(--g700);font-weight:700;box-shadow:0 2px 8px rgba(11,59,48,.12);}
@@ -849,9 +889,18 @@
         <div class="sl-sum-n" id="staffSumNote"></div>
       </div>
     </div>
+    <!-- LSR หน้า 2: ขอสลับคาบ (ไม่บังคับ) -->
+    <div id="staffSwap" style="display:none;">
+      <button type="button" class="swp-back" onclick="staffBackToForm()">‹ แก้วันลา</button>
+      <div class="section">
+        <div class="section-title">ขอสลับคาบ <span style="color:var(--gray);font-weight:400;">(ไม่บังคับ)</span></div>
+        <p class="swp-hint">ตกลงกับเพื่อนครูไว้แล้ว เลือก “ขอสลับ” ได้ · ไม่สลับ = วิชาการจัดสอนแทนให้ตามปกติ · ไม่สลับก็กดส่งได้เลย</p>
+        <div id="staffSwapBody" aria-live="polite"></div>
+      </div>
+    </div>
   </div>
   <div class="approve-footer" id="staffSubmitWrap" style="display:none;">
-    <button class="submit-btn navy" id="staffSubmitBtn" onclick="submitStaffLeave()"><svg class="ic" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-send"/></svg><span id="staffSubmitLabel">ส่งใบลา</span></button>
+    <button class="submit-btn navy" id="staffSubmitBtn" onclick="staffPrimary()"><svg class="ic" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-send"/></svg><span id="staffSubmitLabel">ส่งใบลา</span></button>
   </div>
 </div>
 
@@ -2048,6 +2097,112 @@
 
   /* ===== STAFF LEAVE (S2) ===== */
   let staffKind='ลาป่วย', staffHalf='full';
+  // LSR ขอสลับคาบ: หน้า 2 (โรงเรียนเปิดตารางสอน = r.swap)
+  let staffSwapOn=false, staffStep='form', staffSwapData=null, staffSwapPicks={};
+  const SWP_DAY=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'], SWP_MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  function swpDay(iso){const [y,m,d]=iso.split('-').map(Number);const dt=new Date(y,m-1,d);return SWP_DAY[dt.getDay()]+' '+d+' '+SWP_MON[m-1];}
+  function swpBack(o){return o.same_day?'สอนคืนวันเดียวกัน '+o.back_label:'สอนคืน '+swpDay(o.back_date)+' '+o.back_label;}
+  function swpKey(p){return p.date+'_'+p.period+'_'+p.grade+'/'+p.classroom;}
+  function staffDates(){
+    const dates=[];const cur=new Date(document.getElementById('staffStart').value+'T00:00:00');const end=new Date(document.getElementById('staffEnd').value+'T00:00:00');
+    while(cur<=end){dates.push(localDateStr(cur));cur.setDate(cur.getDate()+1);}
+    return dates;
+  }
+  function staffHalfVal(dates){return dates.length===1&&staffHalf!=='full'?staffHalf:null;}
+  function staffPrimary(){ if(staffStep==='form'&&staffSwapOn) staffGoSwap(); else submitStaffLeave(); }
+  function staffBackToForm(){
+    staffStep='form';
+    document.getElementById('staffSwap').style.display='none';
+    document.getElementById('staffForm').style.display='block';
+    staffUpdateBtn();window.scrollTo(0,0);
+  }
+  async function staffGoSwap(){
+    const reason=document.getElementById('staffReason').value.trim();
+    if(staffKind==='ลากิจ'&&!reason){alert('กรุณากรอกเหตุผลการลากิจ');return;}
+    staffStep='swap';staffSwapPicks={};staffSwapData=null;
+    document.getElementById('staffForm').style.display='none';
+    document.getElementById('staffSwap').style.display='block';
+    window.scrollTo(0,0);
+    renderStaffSwap();staffUpdateBtn();
+    const dates=staffDates();
+    const r=await api('getLeaveSwapOptions',{dates,half:staffHalfVal(dates)});
+    if(staffStep!=='swap')return;
+    staffSwapData=r&&r.ok?r:{error:(r&&r.error)||'ไม่สำเร็จ'};
+    renderStaffSwap();staffUpdateBtn();
+  }
+  function staffSwapSet(k,v){ if(v)staffSwapPicks[k]=v; else delete staffSwapPicks[k]; renderStaffSwap(); staffUpdateBtn(); }
+  function staffSwapPending(){return Object.values(staffSwapPicks).some(p=>p.swap&&!p.uid);}
+  function staffSwapCount(){return Object.values(staffSwapPicks).filter(p=>p.swap&&p.uid).length;}
+  function renderStaffSwap(){
+    const box=document.getElementById('staffSwapBody');const d=staffSwapData;
+    const info=t=>'<div class="swp-info">'+t+'</div>';
+    if(!d){box.innerHTML='<div class="swp-loading"><span class="spinner"></span>กำลังดึงคาบสอนวันที่ลา…</div><div class="swp-skel"></div><div class="swp-skel"></div>';return;}
+    if(d.error){box.innerHTML=info('ดึงคาบสอนไม่สำเร็จ ('+esc(d.error)+') — ส่งใบลาได้ตามปกติ วิชาการจะจัดสอนแทนให้');return;}
+    if(d.enabled===false||!d.configured){box.innerHTML=info('ยังไม่มีตารางสอนเทอมนี้ — ส่งใบลาได้เลย วิชาการจะจัดสอนแทนให้');return;}
+    if(d.too_long){box.innerHTML=info('ลาเกิน 5 วัน วิชาการจะจัดสอนแทนให้');return;}
+    const ps=d.periods||[];
+    if(!ps.length){box.innerHTML=info('ไม่มีคาบสอนในช่วงที่ลา');return;}
+    const days=[...new Set(ps.map(p=>p.date))];
+    let h='';
+    for(const day of days){
+      if(days.length>1)h+='<div class="swp-day">'+swpDay(day)+'</div>';
+      for(const p of ps.filter(x=>x.date===day)){
+        const k=swpKey(p),pick=staffSwapPicks[k],swap=!!(pick&&pick.swap),none=!p.options.length;
+        const chosen=swap&&pick.uid?p.options.find(o=>o.uid===pick.uid):null;
+        const listOpen=swap&&(!chosen||pick.editing);
+        const ka=JSON.stringify(k).replace(/"/g,'&quot;');
+        h+='<div class="swp-card'+(chosen&&!listOpen?' picked':'')+'"><div class="swp-top"><div><div class="swp-title">'+(days.length===1?esc(swpDay(p.date))+' · ':'')+esc(p.label)+'<span class="swp-room">'+esc(p.grade+'/'+p.classroom)+'</span></div>'
+          +(p.subject_name?'<div class="swp-sub">'+esc(p.subject_name)+'</div>':'')+'</div></div>'
+          +'<div class="swp-seg" role="radiogroup" aria-label="'+esc(p.label+' '+p.grade+'/'+p.classroom)+'">'
+          +'<button type="button" role="radio" class="keep" aria-checked="'+!swap+'" onclick="staffSwapSet('+ka+',null)">ไม่สลับ</button>'
+          +'<button type="button" role="radio" class="swap" aria-checked="'+swap+'"'+(none?' disabled':'')+' onclick="staffSwapSet('+ka+',{swap:true,uid:'+(p.options.length===1?JSON.stringify(p.options[0].uid).replace(/"/g,'&quot;'):'undefined')+',editing:'+(p.options.length!==1)+'})">⇄ ขอสลับ</button></div>';
+        if(none)h+='<div class="swp-none">ไม่มีคาบที่สลับได้ในสัปดาห์นี้ — วิชาการจัดสอนแทน</div>';
+        if(listOpen){
+          h+='<div class="swp-opts"><div class="swp-opts-label">เลือกครูที่ตกลงสลับกัน ('+p.options.length+')</div>';
+          for(const o of p.options){
+            const on=pick&&pick.uid===o.uid, ua=JSON.stringify(o.uid).replace(/"/g,'&quot;');
+            h+='<label class="swp-opt'+(on?' on':'')+'"><input type="radio" name="swp_'+esc(k)+'"'+(on?' checked':'')+' onchange="staffSwapSet('+ka+',Object.assign({},staffSwapPicks['+ka+'],{swap:true,uid:'+ua+',editing:false}))">'
+              +'<div><b>'+esc(o.name)+'</b><span>'+(o.subject_name?'สอน'+esc(o.subject_name)+' · ':'')+'<em>'+esc(swpBack(o))+'</em></span></div></label>';
+          }
+          h+='</div>';
+        }
+        if(chosen&&!listOpen){
+          h+='<div class="swp-chosen"><span>✓ ขอสลับกับ <b>'+esc(chosen.name)+'</b> · '+esc(swpBack(chosen))+'</span>'
+            +(p.options.length>1?'<button type="button" class="link" onclick="staffSwapSet('+ka+',Object.assign({},staffSwapPicks['+ka+'],{editing:true}))">เปลี่ยน</button>':'')+'</div>'
+            +'<div class="swp-note"><input class="form-input" maxlength="100" placeholder="หมายเหตุถึงวิชาการ (ไม่บังคับ)" value="'+esc(pick.note||'')+'" oninput="staffSwapPicks['+ka+'].note=this.value"></div>';
+        }
+        h+='</div>';
+      }
+    }
+    if(staffSwapPending())h+='<div class="swp-err">เลือกครูที่จะสลับให้ครบ หรือกด “ไม่สลับ”</div>';
+    box.innerHTML=h;
+  }
+  function staffSwapPlan(){
+    const d=staffSwapData;if(staffStep!=='swap'||!d||!d.periods)return [];
+    const out=[];
+    for(const p of d.periods){
+      const pick=staffSwapPicks[swpKey(p)];const o=pick&&pick.swap&&pick.uid?p.options.find(x=>x.uid===pick.uid):null;
+      if(!o)continue;
+      const note=(pick.note||'').trim().slice(0,100);
+      out.push(Object.assign({date:p.date,period:p.period,grade:p.grade,classroom:p.classroom,swap_uid:o.uid,back_date:o.back_date,back_period:o.back_period},
+        p.subject_id?{subject_id:p.subject_id}:{},note?{note}:{}));
+    }
+    return out;
+  }
+  function staffSwapResultHtml(plan,dropped){
+    if(!plan.length)return '';
+    const d=staffSwapData, find=it=>(d.periods||[]).find(x=>x.date===it.date&&x.period===it.period&&x.grade===it.grade&&x.classroom===it.classroom);
+    const ok=[],bad=[];
+    for(const it of plan){
+      const p=find(it);if(!p)continue;const o=p.options.find(x=>x.uid===it.swap_uid);
+      const dr=(dropped||[]).find(x=>x.date===it.date&&x.period===it.period);
+      const line=esc(swpDay(p.date)+' '+p.label+' '+p.grade+'/'+p.classroom);
+      if(dr)bad.push('<li>'+line+' <small>· '+esc(dr.reason)+'</small></li>');
+      else if(o)ok.push('<li>'+line+' → '+esc(o.name)+' <small>('+esc(swpBack(o))+')</small></li>');
+    }
+    return (ok.length?'<div class="swp-res ok"><h3>⇄ ขอสลับได้ '+ok.length+' คาบ</h3><ul>'+ok.join('')+'</ul><small>วิชาการจะเห็นหลังใบลาอนุมัติ และยืนยันการสลับให้</small></div>':'')
+      +(bad.length?'<div class="swp-res bad"><h3>ขอสลับไม่ได้ '+bad.length+' คาบ — วิชาการจัดสอนแทนให้</h3><ul>'+bad.join('')+'</ul></div>':'');
+  }
   // ลาครึ่งวัน (L1): เลือกได้เมื่อลาวันเดียว
   const STAFF_HALVES=[['full','เต็มวัน'],['morning','ครึ่งเช้า'],['afternoon','ครึ่งบ่าย']];
   function renderStaffHalf(){
@@ -2067,6 +2222,7 @@
     document.getElementById('staffName').textContent=r.staff_name||'ครู';
     document.getElementById('staffForm').style.display='block';
     document.getElementById('staffSubmitWrap').style.display='block';
+    staffSwapOn=!!r.swap;
     renderStaffKinds();
     staffSetDefaultDates();
     staffUpdateBtn();
@@ -2108,23 +2264,32 @@
     const btn=document.getElementById('staffSubmitBtn'),lb=document.getElementById('staffSubmitLabel');
     const reason=document.getElementById('staffReason').value.trim();
     if(staffKind==='ลากิจ'&&!reason){btn.disabled=true;lb.textContent='กรอกเหตุผลการลากิจ';}
+    else if(staffStep==='form'&&staffSwapOn){btn.disabled=false;lb.textContent='ถัดไป · ขอสลับคาบ (ไม่บังคับ)';}
+    else if(staffStep==='swap'){
+      const n=staffSwapCount();
+      btn.disabled=!staffSwapData||staffSwapPending();
+      lb.textContent=!staffSwapData?'กำลังดึงคาบสอน…':staffSwapPending()?'เลือกครูให้ครบก่อน':n?'ส่งใบลา (ขอสลับ '+n+' คาบ)':'ส่งใบลา';
+    }
     else{btn.disabled=false;lb.textContent='ส่งใบลา';}
   }
   async function submitStaffLeave(){
     const btn=document.getElementById('staffSubmitBtn'),lb=document.getElementById('staffSubmitLabel');
     const reason=document.getElementById('staffReason').value.trim();
     if(staffKind==='ลากิจ'&&!reason){alert('กรุณากรอกเหตุผลการลากิจ');return;}
-    const dates=[];const cur=new Date(document.getElementById('staffStart').value+'T00:00:00');const end=new Date(document.getElementById('staffEnd').value+'T00:00:00');
-    while(cur<=end){dates.push(localDateStr(cur));cur.setDate(cur.getDate()+1);}
+    if(staffSwapPending()){alert('เลือกครูที่จะสลับให้ครบ หรือกด “ไม่สลับ”');return;}
+    const dates=staffDates();
     btn.disabled=true;lb.textContent='กำลังส่ง...';
-    const half=dates.length===1&&staffHalf!=='full'?staffHalf:null;
-    const r=await api('submitStaffLeave',{dates,kind:staffKind,reason,half});
+    const half=staffHalfVal(dates);
+    const swap_plan=staffSwapPlan();
+    const r=await api('submitStaffLeave',Object.assign({dates,kind:staffKind,reason,half},swap_plan.length?{swap_plan}:{}));
     if(r.ok){
       document.getElementById('successTitle').textContent='ส่งใบลาแล้ว';
-      document.getElementById('successMsg').innerHTML=(half?(half==='morning'?'ครึ่งวันเช้า':'ครึ่งวันบ่าย'):`${(r.dates||dates).length} วัน`)+`<br>${r.message||''}`;
+      document.getElementById('successMsg').innerHTML=(half?(half==='morning'?'ครึ่งวันเช้า':'ครึ่งวันบ่าย'):`${(r.dates||dates).length} วัน`)+`<br>${esc(r.message||'').replace(/\n/g,'<br>')}`
+        +staffSwapResultHtml(swap_plan,r.swap_dropped);
       document.getElementById('staffLeavePage').classList.remove('show');
       document.getElementById('success').classList.remove('hidden');
-      setTimeout(()=>{if(liff.isInClient())liff.closeWindow();},3500);
+      // มีผลขอสลับ → ไม่ปิดเอง ให้อ่านผลรายคาบก่อน
+      if(!swap_plan.length)setTimeout(()=>{if(liff.isInClient())liff.closeWindow();},3500);
     }else{alert((r.error||'ไม่สำเร็จ'));btn.disabled=false;staffUpdateBtn();}
   }
 

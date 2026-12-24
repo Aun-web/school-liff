@@ -319,6 +319,21 @@
     .td-r.td-brk .td-t{padding-top:0;}
     .td-r.td-brk .td-c{padding:6px 12px;border-radius:10px;border:none;background:repeating-linear-gradient(135deg,#F7F3E6 0 10px,#FBF8EF 10px 20px);color:#6B4E12;font-size:14px;font-weight:600;}
     .td-chk{min-height:44px;border-radius:12px;background:#fff;border:1px solid #FED7AA;color:#9A3412;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:15px;}
+    /* AD1 วันกิจกรรม: มาเรียน แต่งดสอน */
+    .td-tab .td-fl{position:absolute;top:5px;left:5px;}
+    .td-actbar{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:14px;background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A;font-size:15px;line-height:1.4;}
+    .td-actbar>div{min-width:0;}
+    .td-actbar b{display:block;font-weight:700;overflow-wrap:anywhere;}
+    .td-act-ic{width:32px;height:32px;flex:none;border-radius:10px;background:linear-gradient(135deg,#3B82F6,#1E40AF);color:#fff;display:flex;align-items:center;justify-content:center;}
+    .td-r.td-act .td-c{padding:8px 12px;border:1px dashed #93B4E0;background:#F3F7FD;gap:2px;}
+    .td-r.td-act .td-nm{font-size:15px;color:#1E3A8A;}
+    .td-off-card.td-actcard{align-items:stretch;padding:20px 16px;gap:12px;}
+    .td-actcard .td-act-ic{width:48px;height:48px;border-radius:14px;margin:0 auto;}
+    .td-actcard .td-act-ic svg{color:#fff;width:24px;height:24px;}
+    .td-actcard h2{margin:0;font-size:20px;font-weight:700;color:#1E3A8A;}
+    .td-actcard ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;}
+    .td-actcard li{overflow-wrap:anywhere;line-height:1.45;color:#14231E;}
+    .td-gone{padding:8px 12px;border-radius:12px;background:#F1F3F2;border:1px solid #D5DED8;color:#3B4B45;font-size:14px;line-height:1.45;}
     #todayPage button.td-chk{width:100%;font-family:inherit;font-size:15px;cursor:pointer;}
     #todayPage .td-tab:focus-visible,#todayPage .td-chk:focus-visible{outline:3px solid #D4A84B;outline-offset:2px;}
 
@@ -1692,6 +1707,9 @@
   const TD_DF=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
   const TD_MS=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
   const TD_PAL=[['#EDE9FE','#6D28D9'],['#FFEDD5','#C2410C'],['#DCFCE7','#15803D'],['#DBEAFE','#1D4ED8'],['#FCE7F3','#BE185D'],['#CCFBF1','#0F766E'],['#FEF9C3','#A16207'],['#E0E7FF','#4338CA']];
+  const tdFlag=(n,c)=>'<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" '+(c||'aria-hidden="true"')+'><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.3 2 1.5 0 2.7-.3 4.1-1a.4.4 0 0 1 .6.3V15a1 1 0 0 1-.4.8 6 6 0 0 1-3.6 1.2c-3 0-5-2-8-2a6 6 0 0 0-4 1.5"/></svg>';
+  /** AD1 ช่วงที่งดสอน · Worker เก่าไม่ส่ง activity = ไม่มีวันงดสอน */
+  const TD_PART={full:'ทั้งวัน',morning:'ครึ่งเช้า',afternoon:'ครึ่งบ่าย'};
   const TD_ICO={
     swap:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg>',
     off:'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>'
@@ -1746,8 +1764,10 @@
       const t=tdP(x.date),sel=x.date===td.sel;
       const off=!tdIsSchool(x);
       const hasSub=(x.rows||[]).some(q=>q.type==='sub');
+      const act=!off&&x.activity&&TD_PART[x.activity.part];
       return '<button type="button" class="td-tab'+(off?' td-off':'')+(x.date===r.today?' td-today':'')+'" role="tab" aria-selected="'+sel+'" tabindex="'+(sel?0:-1)+'" data-date="'+esc(x.date)+'">'+
         '<span>'+(t?TD_DS[t.getUTCDay()]:'')+'</span><span class="td-dn">'+(t?t.getUTCDate():'')+'</span>'+
+        (act?tdFlag(11,'class="td-fl" role="img" aria-label="มีกิจกรรม งดสอน'+act+'"'):'')+
         (hasSub?'<i class="td-dot" role="img" aria-label="มีสอนแทน"></i>':'')+'</button>';
     }).join('');
     // หัว
@@ -1769,11 +1789,28 @@
       return;
     }
     const rows=d.rows||[],n=tdCount(d);
-    tdEl('tdSub').textContent=sub+' · '+(n?n+' คาบ':'ไม่มีคาบสอน');
     const now=String(r.now||''),hr=(r.homeroom||[]).map(x=>String(x).trim());
+    const act=d.activity&&TD_PART[d.activity.part]?d.activity:null,actItems=act?act.items||[]:[];
+    const offN=rows.filter(q=>q.type==='activity'&&(q.was==='class'||q.was==='sub')).length;
+    tdEl('tdSub').textContent=sub+' · '+(act&&act.part==='full'?'งดสอนทั้งวัน':offN?(n?'สอน '+n+' คาบ ':'')+'งด '+offN+' คาบ':n?n+' คาบ':'ไม่มีคาบสอน');
+    // AD1 งดสอนทั้งวัน: การ์ดกิจกรรมแทนรายการคาบ (ยังเป็นวันเรียน ต้องเช็คชื่อ)
+    if(act&&act.part==='full'){
+      const gone=rows.filter(q=>q.type==='activity'&&q.was==='sub').map(tdPer);
+      body.innerHTML='<div class="td-off-card td-actcard"><span class="td-act-ic">'+tdFlag(24)+'</span><h2>'+(isToday?'วันนี้งดสอน':'งดสอนทั้งวัน')+'</h2>'+
+        '<ul>'+actItems.map(x=>'<li>'+esc(x.title)+(actItems.length>1&&x.part!=='full'&&TD_PART[x.part]?'<span class="td-mt"> · '+TD_PART[x.part]+'</span>':'')+'</li>').join('')+'</ul>'+
+        '<span class="td-mt">นักเรียนมาโรงเรียน ยังต้องเช็คชื่อ</span>'+
+        (isToday&&hr.length?'<button type="button" class="td-chk" onclick="tdOpenCheck()">เช็คชื่อ '+esc(hr.join(' · '))+'</button>':'')+'</div>'+
+        (gone.length?'<div class="td-gone">สอนแทนที่จัดไว้ <b>'+esc(gone.join(' และ '))+'</b> ไม่ต้องไปสอนแล้ว เพราะตรงกับกิจกรรม</div>':'');
+      return;
+    }
     // ตัวแจ้งเตือนสอนแทน
     const subs=rows.filter(q=>q.type==='sub');
     let h='';
+    if(act){
+      const ps=rows.filter(q=>q.type==='activity').map(tdPer);
+      const rg=ps.length?' · '+esc(ps[0])+(ps.length>1?'–'+esc(ps[ps.length-1].replace(/^คาบ\s*/,'')):''):'';
+      h+='<div class="td-actbar" role="status"><span class="td-act-ic">'+tdFlag(17)+'</span><div>'+actItems.map(x=>'<b>'+esc(x.title)+'</b>').join('')+'<span>งดสอน'+TD_PART[act.part]+rg+'</span></div></div>';
+    }
     if(subs.length){
       h+='<div class="td-alert" role="status"><span class="td-alert-ic">'+TD_ICO.swap+'</span><ul>'+subs.map(q=>{
         const p=esc(tdPer(q)),rm=q.room?' '+esc(q.room):'',sj=q.subject?esc(q.subject)+rm:rm.trim();
@@ -1798,6 +1835,11 @@
       let cls='td-r',inner='',style='';
       if(q.type==='break'){
         return '<div class="td-r td-brk"><div class="td-t">'+st+'</div><div class="td-c">'+esc(q.label||'พัก')+'</div></div>';
+      }
+      if(q.type==='activity'){
+        const what=[q.subject,q.room].filter(Boolean).map(esc).join(' ');
+        return '<div class="td-r td-act"><div class="td-t">'+st+'</div><div class="td-c"><span class="td-nm">งดสอน (กิจกรรม)</span><span class="td-mt">'+p+
+          (q.was==='sub'?' · ที่จัดให้สอนแทน'+(q.room?' '+esc(q.room):'')+' ไม่ต้องไปแล้ว':what?' · '+what:'')+'</span></div></div>';
       }
       if(q.type==='free'){
         const un=!!q.unavailable;
